@@ -132,9 +132,16 @@ Notice how Spark processes data in **micro-batches**.
 Answer the following questions after completing the lab:
 
 - How is Spark Streaming different from a Kafka consumer?
+  A standard Kafka consumer processes messages sequentially one-by-one (or per partition) in a single Python process, whereas Spark Structured Streaming distributes incoming data across worker nodes, processes events in fault-tolerant micro-batches as an unbounded DataFrame, and supports distributed SQL/DataFrame operations (like aggregations, joins, and windowing) with exactly-once checkpointing.
+  
 - What role does Kafka play in this pipeline?
+  Kafka acts as the durable, decoupled ingestion buffer and event log—receiving raw events from producers, persisting them across partitions with offsets, and serving them reliably to downstream readers at whatever pace they consume.
+  
 - What role does Spark play?
+  Spark acts as the distributed stream-processing engine that does continuous polling new offsets from Kafka, deserializing raw bytes into structured columns, applying transformations (select, filter), and writing the processed results to output sinks (console, files, or databases).
+  
 - Why separate data storage (Kafka) from computation (Spark)?
+    Decoupling storage from computation lets ingestion and processing scale independently, prevents slow or crashing compute jobs from losing incoming data (since Kafka retains the log), and allows multiple independent consumers or analytics pipelines to read the exact same stream without interfering with one another.
 
 ---
 
